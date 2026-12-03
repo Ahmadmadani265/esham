@@ -1,0 +1,611 @@
+/* التنسيق المشترك لناف الليرنر والانستركتر */
+.role-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--header-bg);
+  color: var(--text);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-body);
+}
+
+.role-header .learner-header-inner {
+  width: min(1180px, calc(100% - 64px));
+  min-height: 80px;
+  padding-block: 14px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.role-header :is(.learner-logo, .instructor-logo) {
+  width: 108px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.role-header :is(.learner-brand, .instructor-brand) {
+  order: 1;
+}
+
+.role-header > .learner-header-inner > .preferences {
+  order: 2;
+  margin-inline-start: auto;
+}
+
+.role-header :is(
+  .learner-header-actions,
+  .instructor-header-actions
+) {
+  order: 3;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-inline-start: auto;
+  min-width: 0;
+}
+
+/* أزرار اللغة والثيم والقائمة */
+.role-header :is(
+  .preference-button,
+  .instructor-preference-button,
+  .learner-menu-button,
+  .instructor-menu-button
+) {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.role-header :is(
+  .learner-menu-button,
+  .instructor-menu-button
+) {
+  display: none;
+  order: 4;
+  margin-inline-start: 0;
+}
+
+/* صف الروابط */
+.role-header :is(
+  .learner-top-navigation,
+  .instructor-navigation
+) {
+  order: 5;
+  position: static;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  flex: 1 0 100%;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  gap: 8px;
+}
+
+.role-header :is(
+  .learner-top-nav-link,
+  .instructor-nav-link
+) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.role-header :is(
+  .learner-top-nav-link,
+  .instructor-nav-link
+)::after {
+  display: none;
+}
+
+.role-header :is(
+  .learner-top-nav-link,
+  .instructor-nav-link
+):hover,
+.role-header :is(
+  .learner-top-nav-link,
+  .instructor-nav-link
+).active {
+  color: var(--text);
+  background: var(--tint);
+}
+
+/* Keep Learner navigation links in the desktop header row. */
+.learner-header.role-header > .learner-header-inner {
+  flex-wrap: nowrap;
+}
+
+.learner-header.role-header .learner-brand {
+  order: 1;
+}
+
+.learner-header.role-header .learner-top-navigation {
+  order: 2;
+  flex: 1 1 0;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: clamp(2px, 0.45vw, 8px);
+  margin-inline: 0;
+  white-space: nowrap;
+}
+
+.learner-header.role-header .learner-header-actions {
+  order: 3;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+}
+
+/* تبديل الدور */
+.role-header :is(
+  .learner-switch-role,
+  .instructor-switch-role
+) {
+  display: inline-flex;
+  min-height: 44px;
+  width: auto;
+  padding: 8px 12px;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.role-header :is(
+  .learner-switch-role,
+  .instructor-switch-role
+) span {
+  display: inline;
+}
+
+/* معلومات المستخدم */
+.role-header :is(.learner-profile, .instructor-profile) {
+  min-height: 44px;
+  gap: 10px;
+}
+
+.role-header :is(
+  .learner-profile-avatar,
+  .instructor-profile-avatar
+) {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  color: var(--text);
+}
+
+.role-header :is(
+  .learner-profile-copy,
+  .instructor-profile-copy
+) {
+  display: flex;
+  gap: 4px;
+}
+
+.role-header :is(
+  .learner-profile-copy,
+  .instructor-profile-copy
+) strong {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.role-header :is(
+  .learner-profile-copy,
+  .instructor-profile-copy
+) small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.role-header :is(button, a):focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+/* قائمة عند ضيق الشاشة */
+@media (max-width: 1100px) {
+  .role-header .learner-header-inner {
+    width: calc(100% - 32px);
+  }
+
+  .role-header :is(
+    .learner-menu-button,
+    .instructor-menu-button
+  ) {
+    display: inline-flex;
+  }
+
+  .role-header :is(
+    .learner-top-navigation,
+    .instructor-navigation
+  ) {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    inset-inline: 16px;
+    width: auto;
+    max-height: 65dvh;
+    overflow-y: auto;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: 0 12px 30px #0002;
+  }
+
+  .role-header :is(
+    .learner-top-navigation,
+    .instructor-navigation
+  ).open {
+    display: flex;
+  }
+
+  .role-header :is(
+    .learner-top-nav-link,
+    .instructor-nav-link
+  ) {
+    justify-content: flex-start;
+    white-space: normal;
+  }
+}
+
+/* أدوات الحساب في صف مستقل على الموبايل */
+@media (max-width: 600px) {
+  .role-header .learner-header-inner {
+    gap: 10px;
+  }
+
+  .role-header :is(.learner-logo, .instructor-logo) {
+    width: 92px;
+    height: 44px;
+  }
+
+  .role-header :is(
+    .learner-header-actions,
+    .instructor-header-actions
+  ) {
+    order: 5;
+    flex: 1 0 100%;
+    margin: 0;
+    gap: 10px;
+  }
+
+  .role-header :is(
+    .learner-profile-copy,
+    .instructor-profile-copy
+  ) {
+    display: none;
+  }
+
+  .role-header :is(
+    .learner-switch-role,
+    .instructor-switch-role
+  ) {
+    white-space: normal;
+  }
+
+  .role-header :is(.learner-profile, .instructor-profile) {
+    margin-inline-start: auto;
+  }
+
+  .role-header .instructor-menu-button {
+    margin-inline-start: auto;
+  }
+}
+
+/* ===== Instructor footer ===== */
+
+.instructor-app .instructor-footer {
+  margin-top: 0;
+  border-top: 1px solid var(--line);
+  background: var(--surface-soft);
+  color: var(--text);
+}
+
+.instructor-app .instructor-footer-inner {
+  width: min(1180px, calc(100% - 64px));
+  min-height: 0;
+  margin-inline: auto;
+  padding-block: 28px;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+}
+
+.instructor-app .instructor-footer-brand {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.instructor-app .instructor-footer-brand strong {
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.instructor-app .instructor-footer-brand span {
+  max-width: 36ch;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.instructor-app .instructor-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+}
+
+.instructor-app .instructor-footer-links a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.7;
+  text-decoration: none;
+}
+
+.instructor-app .instructor-footer-links a:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.instructor-app .instructor-footer-links a:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.instructor-app .instructor-footer-inner p {
+  flex: 1 0 100%;
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .instructor-app .instructor-footer-inner {
+    width: calc(100% - 32px);
+    padding-block: 24px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .instructor-app .instructor-footer-inner p {
+    flex: none;
+  }
+}
+
+/* ===== Empty results ===== */
+
+.instructor-app :is(
+  .instructor-courses-empty,
+  .instructor-feedback-empty
+) {
+  padding: 40px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  text-align: center;
+}
+
+.instructor-app :is(
+  .instructor-courses-empty,
+  .instructor-feedback-empty
+) :is(h2, h3) {
+  margin: 0 0 12px;
+  font-family: var(--font-heading);
+  font-size: 24px;
+  line-height: 1.6;
+}
+
+.instructor-app :is(
+  .instructor-courses-empty,
+  .instructor-feedback-empty
+) p {
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* ===== Task deletion panel ===== */
+
+.instructor-app .instructor-detail-page
+.instructor-task-danger-card {
+  --task-danger-text: #9F1239;
+  --task-danger-bg: #FFF4F4;
+  --task-danger-border: #FDAFB9;
+
+  background: var(--task-danger-bg);
+  border-color: var(--task-danger-border);
+}
+
+.instructor-app .instructor-detail-page
+.instructor-task-danger-card strong {
+  color: var(--task-danger-text);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.instructor-app .instructor-detail-page
+.instructor-task-danger-card p {
+  color: var(--task-danger-text);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.instructor-app .instructor-detail-page
+.instructor-task-danger-card > div {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.instructor-app .instructor-detail-page
+.instructor-task-danger-card button {
+  min-height: 44px;
+  padding: 10px 16px;
+  font-size: 14px;
+}
+
+/* Dark mode */
+
+:root[data-theme='dark']
+.instructor-app .instructor-detail-page
+.instructor-task-danger-card {
+  --task-danger-text: #FFB8C7;
+  --task-danger-bg: #321D25;
+  --task-danger-border: #754052;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .instructor-app :is(
+    .instructor-courses-empty,
+    .instructor-feedback-empty
+  ) {
+    padding: 28px 16px;
+  }
+}
+
+/* Keep the mobile header compact; secondary tools expand with the menu. */
+@media (max-width:600px){
+ .role-header .learner-header-inner{gap:8px;padding-block:8px;min-height:64px}
+ .role-header :is(.learner-header-actions,.instructor-header-actions){gap:8px;flex-wrap:nowrap}
+ .role-header .mobile-secondary,.role-header :is(.learner-switch-role,.instructor-switch-role){display:none}
+ .role-header .preferences.tools-open{display:flex}
+ .role-header .tools-open .mobile-secondary{display:inline-flex}
+ .role-header .tools-open :is(.learner-switch-role,.instructor-switch-role){display:inline-flex;flex-basis:100%;justify-content:center}
+ .role-header :is(.learner-header-actions,.instructor-header-actions).tools-open{flex-wrap:wrap}
+ .role-header .points-badge{min-height:44px;padding:6px 12px}
+ .role-header :is(.learner-profile,.instructor-profile){padding-inline:0;border-inline-start:0}
+}
+
+/* Unified Instructor and Learner navigation layout */
+.role-header .learner-header-inner { flex-wrap: nowrap; gap: clamp(6px, 1vw, 16px); }
+.role-header :is(.learner-brand, .instructor-brand) { order: 1; flex: 0 0 auto; }
+.role-header :is(.learner-top-navigation, .instructor-navigation) { order: 2; flex: 1 1 auto; width: auto; min-width: 0; flex-wrap: nowrap; justify-content: center; gap: clamp(0px, .35vw, 7px); margin: 0; white-space: nowrap; }
+.role-header :is(.learner-header-actions, .instructor-header-actions) { order: 4; flex: 0 0 auto; flex-wrap: nowrap; gap: 7px; margin-inline-start: 0; }
+.role-header > .learner-header-inner > .preferences { order: 3; margin-inline-start: 0; }
+.role-header :is(.learner-menu-button, .instructor-menu-button, .role-mobile-profile, .role-mobile-menu-extras) { display: none; }
+.role-header .instructor-nav-link, .role-header .learner-top-nav-link { padding-inline: 7px; font-size: 12px; }
+.role-header .preferences { display: flex; align-items: center; gap: 7px; }
+.role-header .instructor-switch-role { border-color: var(--line); }
+.role-header :is(.learner-switch-role, .instructor-switch-role):hover { background: var(--tint); }
+.role-header .points-badge { flex: 0 0 auto; }
+@media (min-width:761px) and (max-width:1100px) {
+ .role-header :is(.learner-menu-button,.instructor-menu-button) { display:none!important; }
+ .role-header :is(.learner-top-navigation,.instructor-navigation) { display:flex!important; position:static; max-height:none; overflow:visible; padding:0; border:0; background:transparent; box-shadow:none; flex-direction:row; align-items:center; }
+ .role-header .learner-header-inner { width:calc(100% - 32px); gap:5px; }
+ .role-header :is(.learner-logo,.instructor-logo) { width:74px; height:42px; }
+ .role-header :is(.learner-top-navigation,.instructor-navigation) { gap:0; }
+ .role-header :is(.learner-top-nav-link,.instructor-nav-link) { padding-inline:4px; font-size:11px; }
+ .role-header :is(.notification-bell,a[href$='/settings']) { display:none!important; }
+ .role-header :is(.learner-switch-role,.instructor-switch-role) { width:38px; min-width:38px; padding-inline:0; }
+ .role-header .instructor-switch-role span:not([aria-hidden="true"]) { display:none; }
+ .role-header .points-badge { padding-inline:7px; }
+}
+@media (max-width:760px) {
+ .role-header .learner-header-inner { position:relative; width:calc(100% - 30px); min-height:64px; padding-block:8px; flex-wrap:wrap; gap:8px; }
+ .role-header :is(.learner-brand,.instructor-brand) { order:1; }
+ .role-header .role-mobile-profile { order:2; display:inline-flex; margin-inline-start:auto; }
+ .role-header :is(.learner-menu-button,.instructor-menu-button) { order:3; display:inline-flex; margin:0; }
+ .role-header :is(.learner-header-actions,.instructor-header-actions) { display:none; }
+ .role-header :is(.learner-profile,.instructor-profile) { display:none; }
+ .role-header .preferences { display:none; }
+ .role-header :is(.learner-top-navigation,.instructor-navigation) { display:none; position:absolute; top:calc(100% + 6px); inset-inline:0; z-index:55; width:auto; max-height:min(75dvh,620px); overflow-y:auto; flex-direction:column; align-items:stretch; justify-content:flex-start; gap:2px; padding:12px; border:1px solid var(--line); border-radius:14px; background:var(--surface); box-shadow:0 12px 30px #0002; }
+ .role-header :is(.learner-top-navigation,.instructor-navigation).open { display:flex; }
+ .role-header .role-mobile-menu-extras { display:flex; flex-direction:column; gap:10px; padding:2px 2px 12px; margin-bottom:4px; border-bottom:1px solid var(--line); }
+ .role-header .role-mobile-account { display:flex; align-items:center; gap:10px; }
+ .role-header .role-mobile-edit-profile,.role-header .role-mobile-switch { display:flex; align-items:center; justify-content:center; gap:8px; min-height:42px; padding:8px 12px; border:1px solid var(--line); border-radius:10px; background:var(--surface); color:var(--text); text-decoration:none; font:inherit; font-weight:600; }
+ .role-header .role-mobile-switch { color:var(--primary-300); }
+ .role-header .role-mobile-utilities { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+ .role-header :is(.learner-top-nav-link,.instructor-nav-link) { justify-content:flex-start; min-height:42px; padding:8px 12px; white-space:normal; }
+ .role-header :is(.learner-top-nav-link,.instructor-nav-link)::after { display:none; }
+}
+
+/* Desktop-only navbar refinement */
+@media (min-width: 1101px) {
+  .role-header :is(.instructor-nav-link, .learner-top-nav-link) {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .role-header .responsive-role-switch { display: none; }
+  .role-header .desktop-role-switch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 42px;
+    padding-inline: 10px;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .role-header .desktop-role-switch span[aria-hidden="true"] {
+    font-family: Arial, sans-serif;
+    font-size: 21px;
+    line-height: 1;
+  }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .role-header .desktop-role-switch { display: none !important; }
+  .role-header .responsive-role-switch { display: inline-flex !important; }
+  .role-header .responsive-role-switch span:not([aria-hidden="true"]) { display: none !important; }
+  .role-header .responsive-role-switch span[aria-hidden="true"] { display: inline !important; }
+}
+@media (max-width: 760px) {
+  .role-header .desktop-role-switch,
+  .role-header .responsive-role-switch { display: none !important; }
+  .role-header .role-mobile-switch { display: flex !important; }
+}
